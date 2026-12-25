@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>취업길라잡이 시제품</title>
+<meta name="claude:search" content="같은 전공 선배들의 과목·비교과·자격증 통계를 보고 남은 학기 계획을 세우는 학생용 취업길라잡이 시제품. 전공과 진로 분야를 고르면 선배 이력과 내 이력을 막대로 비교하고, 고른 항목을 학기별 계획표로 옮긴다. 짙은 초록 머리띠에 종이비행기 항로가, 밝은 바탕의 흰 카드에 통계가 보이며 모든 자료는 가상이다. 진로 로드맵, 커리어 플래너.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1626);--ink:light-dark(#10203a,#eaf1fb);--sub:light-dark(#4b5b75,#a9b8d0);--line:light-dark(#d5deea,#2a3b57);--sky:light-dark(#0a5fd0,#0b3f8c);--fill:light-dark(#0a5fd0,#6fb0ff);--track:light-dark(#e6eef9,#1b2b45);--sun:#ffd84d;--night:#10203a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1160px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:var(--sky);color:#fff;padding-block:22px 26px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px}h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin:0 0 6px}h3{font-size:18px;margin:0 0 4px}p{margin:0 0 12px;max-width:66ch}
+.demo{background:var(--sun);color:var(--night);font-size:14px;font-weight:500;padding-block:8px}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}nav .in{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 0 auto;background:none;border:0;border-bottom:4px solid transparent;color:var(--sub);padding:12px 10px;font-weight:500;border-radius:0}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--fill);font-weight:700}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+button.go{background:var(--fill);color:light-dark(#fff,#0b1626);border-color:transparent;font-weight:700}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
+select,input[type=text]{border:1px solid var(--line);background:var(--bg);padding:8px 12px;width:100%}
+.fly{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:16px}.fly svg{width:100%;height:100%;display:block}
+.fly button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;height:44px;border:0;background:none;color:#fff;border-radius:22px;padding:4px 16px;text-align:left}
+.fly button:hover{background:#ffffff26}.fly button[aria-pressed=true]{background:var(--sun);color:var(--night);font-weight:700}.fly small{font-size:14px;white-space:nowrap;color:inherit}
+main{padding-block:28px 60px}section[hidden]{display:none}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 26px}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:20px}
+label.f{font-weight:500;display:block}.chk{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--fill);flex:none}.chk small{margin-left:auto;text-align:right}
+small,.s{font-size:14px;color:var(--sub)}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}.row b{font-weight:500}.top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.bar{position:relative;height:14px;background:var(--track);border-radius:7px;margin:8px 0 4px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--fill);border-radius:7px}.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);box-shadow:0 0 0 1px var(--bg)}
+.note{background:var(--track);border-radius:10px;padding:12px 16px;margin:14px 0;max-width:none}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;margin-top:20px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:20px;margin:20px 0}.term{border-top:4px solid var(--fill);padding-top:10px}
+.it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}.it .mv{display:flex;gap:4px;margin-top:6px}.mv button{padding:4px 10px;font-size:14px}.warn{color:light-dark(#a33b00,#ffb27a);font-size:14px;font-weight:500}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;max-width:90vw;z-index:9}#msg:empty{display:none}
+@media(max-width:760px){.cols,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.fly{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}.fly button{padding-inline:12px;font-size:15px}nav button{flex:1 1 0;padding-inline:4px;font-size:15px}}
+</style>
+<link rel="stylesheet" href="uou.css"></head><body>
+<div class="demo"><div class="in">가상 졸업생 300명으로 만든 시제품입니다. 실제 선배의 기록이 아니니 진로 결정에 쓰지 마세요.</div></div>
+<nav aria-label="화면"><div class="in" id="tabs"></div></nav>
+<header><div class="in"><h1>선배들은 어디로 갔을까</h1><p id="lead"></p><div class="fly"><svg id="sky" role="img" aria-label="전공에서 진로 분야로 이어지는 항로"></svg><div id="fields"></div></div></div></header>
+<main class="in">
+<section id="info"><h2>내 정보</h2><p>한 것만 체크하세요. 이 브라우저에만 저장되고 어디로도 보내지 않습니다.</p>
+<div class="three"><label class="f">전공<select id="major"></select></label><label class="f">다음에 다닐 학기<select id="term"></select></label></div>
+<div class="act"><button id="req">지난 학기 전공필수 모두 체크</button><button id="reset">예시로 되돌리기</button></div>
+<div class="cols" id="checks"></div><div class="act"><button class="go" data-go="path">선배들의 길 보기</button></div></section>
+<section id="path"><h2 id="pathT"></h2><div id="pathN"></div><p class="s" id="pathB"></p><div class="cols" id="pathL"></div><div class="act"><button class="go" data-go="compare">나와 비교하기</button></div></section>
+<section id="compare"><h2 id="cmpT"></h2><p>이 분야 선배의 비율이 기준보다 10%p 이상 높은 항목입니다. 계획에 넣을 것을 고르세요.</p><div class="two"><div><h3>아직 안 한 것</h3><div id="todo"></div></div><div><h3>이미 한 것</h3><div id="done"></div></div></div><div class="act"><button class="go" data-go="plan">내 계획표 보기</button></div></section>
+<section id="plan"><h2>내 계획표</h2><div class="note" id="say"></div><div class="act"><button id="undo">되돌리기</button><button id="copy">계획표 복사</button></div><div class="terms" id="terms"></div>
+<h3>직접 추가</h3><form class="three" id="own"><label class="f">할 일<input type="text" id="ownN" maxlength="40" placeholder="예: 겨울방학 기업 탐방"></label><label class="f">학기<select id="ownT"></select></label><div style="align-self:end"><button>추가</button></div></form></section>
+<p class="s" style="margin-top:34px">선배가 많이 했다고 해서 취업의 원인이라는 뜻은 아닙니다. 5명 미만은 표시하지 않습니다. 과목 개설과 기사 응시 자격은 학과와 큐넷에서 확인하세요.</p>
+</main><div id="msg" role="status"></div>
+<script src="data.js"></script>
+<script>{
+const D=window.DATA,$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const V=[['info','내 정보'],['path','선배들의 길'],['compare','나와 비교'],['plan','내 계획표']],T=[];
+for(let y=2;y<5;y++)for(const s of[1,2])T.push(y+'-'+s);
+const tn=t=>t.replace('-','학년 ')+'학기',KEY='uou-career-1';
+const demo=()=>({major:'기계공학',field:'자동차·모빌리티',term:'3-1',view:'path',have:['c:공업수학','c:정역학','c:열역학','c:재료역학','c:유체역학','c:동역학','c:프로그래밍 기초','a:전공 튜터링','k:컴퓨터활용능력 1급'],plan:[{id:'c:기계요소설계',t:'3-1'},{id:'c:자동차공학',t:'3-2'}]});
+let S=demo(),old=[],timer;
+const cat=()=>[...D.courses.filter(c=>c.m===S.major),...D.acts,...D.certs],find=id=>cat().find(x=>x.id===id);
+const left=()=>T.slice(T.indexOf(S.term));
+const pct=x=>Math.round(x*100);
+function group(){const m=D.stats[S.major],g=m.by[S.field];return g.n?{g,b:m.all,wide:false}:{g:D.stats['공대 전체'].by[S.field],b:D.stats['공대 전체'].all,wide:true}}
+function rank(){const{g,b,wide}=group();if(!g.n)return[];return cat().filter(x=>!(wide&&x.id[0]==='c')&&g.t[x.id]).map(x=>({...x,r:g.t[x.id]/g.n,b:b.t[x.id]?b.t[x.id]/b.n:null})).map(x=>({...x,d:x.b==null?null:x.r-x.b})).sort((p,q)=>(q.d??-1)-(p.d??-1))}
+const key=()=>rank().filter(x=>x.d>=.1);
+const say=t=>{$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',2600)};
+const push=()=>{old.push(JSON.stringify(S.plan));if(old.length>30)old.shift()};
+function slot(x){const l=left();if(x.id[0]==='c')return l.find(t=>t>=x.y+'-'+x.s&&+t[2]===x.s)||l.find(t=>+t[2]===x.s)||null;return l.find(t=>t>=x.y+'-'+x.s)||l[l.length-1]}
+const kinds=[['c','과목'],['a','비교과'],['k','자격증·어학']];
+const bar=x=>`<div class="bar"><i style="width:${pct(x.r)}%"></i>${x.b==null?'':`<u style="left:calc(${pct(x.b)}% - 1px)"></u>`}</div><small>이 분야 ${pct(x.r)}%${x.b==null?'':' · 기준 '+pct(x.b)+'%'}</small>`;
+function sky(){const s=$('sky'),w=s.clientWidth,h=D.fields.length*44;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${h}`);const y0=h/2,x0=w<240?18:112,m=D.stats[S.major];
+const P=D.fields.map((f,i)=>{const n=m.by[f].n,y=i*44+22,on=f===S.field;return[on,`<path d="M${x0} ${y0} C${x0+(w-x0)*.45} ${y0} ${x0+(w-x0)*.5} ${y} ${w-(on?30:6)} ${y}" fill="none" stroke="${on?'var(--sun)':'#fff'}" stroke-opacity="${on?1:.5}" stroke-width="${n?Math.max(2,n*.42):1.5}" ${n?'':'stroke-dasharray="3 6"'} stroke-linecap="round"/>${on?`<g transform="translate(${w-34} ${y})"><path d="M0-15 34 0 0 15 7 0Z" fill="#fff"/><path d="M7 0 34 0 0 15Z" fill="#b7d8c5"/></g>`:''}`]}).sort((a,b)=>a[0]-b[0]).map(p=>p[1]).join('');
+s.innerHTML=P+(w<240?`<circle cx="14" cy="${y0}" r="11" fill="#fff"/>`:`<rect x="0" y="${y0-24}" width="122" height="48" rx="24" fill="#fff"/><text x="61" y="${y0+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#004d2b">${E(S.major)}</text>`)}
+function draw(){
+const m=D.stats[S.major],{g,wide}=group(),R=rank(),K=key(),l=left();
+$('lead').textContent=`${S.major} 졸업생 ${m.all.n}명의 진로입니다. 가고 싶은 분야를 고르세요.`;
+$('fields').innerHTML=D.fields.map(f=>`<button data-f="${E(f)}" aria-pressed="${f===S.field}"><span>${E(f)}</span><small>${m.by[f].n?m.by[f].n+'명':'5명 미만'}</small></button>`).join('');sky();
+$('tabs').innerHTML=V.map(([i,n])=>`<button data-go="${i}" ${S.view===i?'aria-current="page"':''}>${n}${i==='plan'&&S.plan.length?' '+S.plan.length:''}</button>`).join('');
+for(const[i]of V)$(i).hidden=S.view!==i;
+$('major').innerHTML=D.majors.map(x=>`<option ${x===S.major?'selected':''}>${E(x)}</option>`).join('');
+$('term').innerHTML=T.map(t=>`<option value="${t}" ${t===S.term?'selected':''}>${tn(t)}</option>`).join('');
+$('checks').innerHTML=kinds.map(([k,n])=>`<div><h3>${n}</h3>${cat().filter(x=>x.id[0]===k).sort((a,b)=>k==='c'?a.y-b.y||a.s-b.s:0).map(x=>`<label class="chk"><input type="checkbox" data-h="${E(x.id)}" ${S.have.includes(x.id)?'checked':''}><span>${E(x.name)}</span><small>${k==='c'?x.y+'-'+x.s+' '+x.kind.slice(2):E(x.kind)}</small></label>`).join('')}</div>`).join('');
+$('pathT').textContent=`${S.field} 선배 ${g.n??0}명이 한 것`;
+$('pathN').innerHTML=wide?`<p class="note">${E(S.major)} 선배가 5명 미만이라 공대 전체 ${g.n}명으로 넓혀 보여 줍니다. 전공이 섞여 있어 과목은 비교하지 않습니다.</p>`:g.n<15?`<p class="note">선배가 ${g.n}명으로 적습니다. 차이가 우연일 수 있으니 가볍게 참고하세요.</p>`:'';
+const base=wide?'공대 전체':S.major+' 전체';$('pathB').textContent=`막대는 이 분야로 간 선배의 비율, 세로선(기준)은 ${base} 졸업생의 비율입니다. 기준보다 많이 한 항목만, 차이가 큰 순서로 보여 줍니다.`;
+$('pathL').innerHTML=kinds.map(([k,n])=>{const a=R.filter(x=>x.id[0]===k&&x.d>0).slice(0,7);return`<div><h3>${n}</h3>${a.map(x=>`<div class="row"><div class="top"><b>${E(x.name)}</b>${S.have.includes(x.id)?'<small>나도 했음</small>':''}</div>${bar(x)}</div>`).join('')||'<p class="s">보여 줄 만큼 인원이 많은 항목이 없습니다.</p>'}</div>`}).join('');
+const todo=K.filter(x=>!S.have.includes(x.id)),done=K.filter(x=>S.have.includes(x.id));
+$('cmpT').textContent=K.length?`${S.field} 선배가 많이 한 ${K.length}가지 중 ${done.length}가지를 했어요`:'비교할 항목이 없습니다';
+$('todo').innerHTML=todo.map(x=>{const p=S.plan.find(q=>q.id===x.id),t=slot(x);return`<div class="row"><div class="top"><span><b>${E(x.name)}</b> <small>${E(x.kind)}</small></span><button data-add="${E(x.id)}" ${p||!t?'disabled':''}>${p?tn(p.t)+'에 있음':t?'계획에 넣기':'남은 학기에 없음'}</button></div>${bar(x)}</div>`}).join('')||'<p class="s">남은 항목이 없습니다.</p>';
+$('done').innerHTML=done.map(x=>`<div class="row"><b>${E(x.name)}</b><br><small>이 분야 선배 ${pct(x.r)}%</small></div>`).join('')||'<p class="s">아직 겹치는 항목이 없습니다. 내 정보에서 한 것을 체크했는지 확인해 보세요.</p>';
+const planned=K.filter(x=>S.plan.some(p=>p.id===x.id)),rest=todo.filter(x=>!planned.includes(x)),nx=rest[0];
+$('say').innerHTML=`<b>목표 분야: ${E(S.field)}</b><br>선배들이 많이 한 ${K.length}가지 중 ${done.length}가지를 했고, ${planned.length}가지를 계획에 넣었습니다. ${nx?`아직 넣지 않은 것 중에서는 ${E(nx.name)}의 차이가 가장 큽니다(이 분야 ${pct(nx.r)}%, 기준 ${pct(nx.b)}%).`:'많이 한 항목은 모두 했거나 계획에 있습니다.'}<br><small>지금은 계산 결과를 정해진 문장에 넣은 설명입니다. AI가 쓴 글이 아닙니다.</small>`;
+$('terms').innerHTML=l.map((t,i)=>{const a=S.plan.filter(p=>p.t===t),n=a.filter(p=>p.id[0]==='c').length;return`<div class="term"><h3>${tn(t)}</h3><small>${n?'계획한 과목 '+n+'개':'계획한 과목 없음'}</small>${a.map(p=>{const x=find(p.id),c=x?.id[0]==='c';return`<div class="it"><b>${E(x?x.name:p.name)}</b> <small>${E(x?x.kind:'직접 추가')}</small>${c&&x.s!==+t[2]?`<div class="warn">${x.s}학기에 열리는 과목입니다</div>`:''}<div class="mv"><button data-mv="-1" data-i="${E(p.id)}" ${i?'':'disabled'} aria-label="앞 학기로">앞으로</button><button data-mv="1" data-i="${E(p.id)}" ${i<l.length-1?'':'disabled'} aria-label="다음 학기로">뒤로</button><button data-del="${E(p.id)}">빼기</button></div></div>`}).join('')}</div>`}).join('');
+$('undo').disabled=!old.length;const ot=$('ownT').value;$('ownT').innerHTML=l.map(t=>`<option value="${t}" ${t===ot?'selected':''}>${tn(t)}</option>`).join('');
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function tidy(){const l=left();S.plan=S.plan.filter(p=>p.name||find(p.id)).filter(p=>!S.have.includes(p.id)).map(p=>l.includes(p.t)?p:{...p,t:p.name?l[0]:slot(find(p.id))}).filter(p=>p.t);S.have=S.have.filter(find)}
+const go=v=>{S.view=v;draw();if(scrollY>$('tabs').parentElement.offsetTop)document.querySelector('main').scrollIntoView();history.replaceState(null,'','#'+v)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go)go(d.go);
+else if(d.f){S.field=d.f;if(S.view==='info')S.view='path';draw();[...$('fields').children].find(x=>x.dataset.f===d.f).focus({preventScroll:true})}
+else if(d.add){const x=find(d.add),t=slot(x);push();S.plan.push({id:x.id,t});draw();say(`${x.name}: ${tn(t)}에 넣었습니다`)}
+else if(d.mv){push();const l=left(),p=S.plan.find(p=>p.id===d.i);p.t=l[l.indexOf(p.t)+ +d.mv];draw()}
+else if(d.del){push();S.plan=S.plan.filter(p=>p.id!==d.del);draw();say('계획에서 뺐습니다')}
+else if(b.id==='undo'&&old.length){S.plan=JSON.parse(old.pop());tidy();draw()}
+else if(b.id==='req'){const c=cat().filter(x=>x.kind==='전공필수'&&x.y+'-'+x.s<S.term);S.have=[...new Set([...S.have,...c.map(x=>x.id)])];tidy();draw();say(`전공필수 ${c.length}과목을 체크했습니다`)}
+else if(b.id==='reset'){S={...demo(),view:'info'};old=[];draw();say('예시 학생으로 되돌렸습니다')}
+else if(b.id==='copy'){const t=`[${S.field}] 내 계획표\n`+left().map(t=>tn(t)+'\n'+(S.plan.filter(p=>p.t===t).map(p=>'- '+(find(p.id)?.name||p.name)).join('\n')||'- 없음')).join('\n\n');Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>say('계획표를 복사했습니다'),()=>say('이 브라우저에서는 복사할 수 없습니다'))}});
+document.addEventListener('change',e=>{const x=e.target;if(x.dataset.h){S.have=x.checked?[...S.have,x.dataset.h]:S.have.filter(i=>i!==x.dataset.h);const id=x.dataset.h;tidy();draw();document.querySelector(`[data-h="${CSS.escape(id)}"]`)?.focus({preventScroll:true})}else if(x.id==='major'||x.id==='term'){S[x.id]=x.value;old=[];tidy();draw();$(x.id).focus()}});
+$('own').addEventListener('submit',e=>{e.preventDefault();const n=$('ownN').value.trim();if(!n)return say('할 일을 적어 주세요');push();S.plan.push({id:'u:'+Date.now(),name:n,t:$('ownT').value});$('ownN').value='';draw()});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V.some(x=>x[0]===v)&&v!==S.view){S.view=v;draw()}});
+const ok=x=>x&&D.majors.includes(x.major)&&D.fields.includes(x.field)&&T.includes(x.term)&&V.some(v=>v[0]===x.view)&&Array.isArray(x.have)&&Array.isArray(x.plan);
+const start=d=>{let x=d?.S;if(!ok(x))try{x=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(x))S=x;const v=location.hash.slice(1);if(V.some(q=>q[0]===v))S.view=v;tidy();draw()};
+const ro=new ResizeObserver(sky);ro.observe($('sky'));
+const h=window.claude?.hot;h?.snapshot?.(()=>({S}));if(h?.ready)h.ready(start);else start(h?.data);
+}</script><script>addEventListener('message',e=>{if(e.source!==parent||!/^[a-z]+$/.test(e.data?.go||''))return;if(location.hash==='#'+e.data.go)dispatchEvent(new Event('hashchange'));else location.replace('#'+e.data.go)})</script>
+</body></html>

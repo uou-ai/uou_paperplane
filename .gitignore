@@ -1,0 +1,12 @@
+.env
+*.csv
+*.xlsx
+*.xls
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.hwp
+*.hwpx
+원자료/
+.DS_Store

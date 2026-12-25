@@ -1,0 +1,28 @@
+/* 울산대 디자인 문서(DESIGN-UOU.md)와 그룹웨어 기술지원 사이트를 따른 공통 디자인.
+   이 파일만 고치고 `node 종이비행기_묶기.mjs`를 실행하면 세 사이트에 반영된다. */
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#fff;--page:#f7f7f5;--ink:#1a1a1a;--sub:#58595b;--line:#e5e5e5;--sky:#004d2b;--fill:#006b3c;--deep:#004d2b;--soft:#e8f2ec;--track:#e8eeea;--sun:#f2a900;--night:#1a1a1a}
+body{background:var(--page);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;letter-spacing:-.02em;display:flex;flex-direction:column;min-height:100vh}
+main{width:100%}
+button,select,input,textarea{border-radius:4px!important}input[type=radio]{border-radius:50%!important}
+.note,.card,.co,.it{border-radius:8px!important}
+/* 초록 머리띠: 메뉴와 진행 상황을 한 덩어리로 */
+body>nav{order:0;background:var(--sky);border:0}body>header{order:1;background:var(--sky)}body>.demo{order:2}body>main,body>#home,body>#app{order:3}body>#msg{order:4}
+nav .in{gap:0}
+nav button{color:#ffffffc9;font-weight:600;padding-block:15px 12px;border-radius:0!important}
+nav button:hover{color:#fff}nav button[aria-current=page]{color:#fff;border-color:#fff}
+nav b{background:var(--sun);color:var(--ink)}
+.demo{background:#fff;color:var(--sub);border-bottom:1px solid var(--line);font-weight:400;padding-block:7px}
+h1.page{color:var(--deep);font-size:28px;line-height:1.35;letter-spacing:-.02em;margin:0 0 16px}
+main h2{color:var(--deep);font-size:22px;line-height:1.4;margin:0 0 10px}.paper h2{color:#111}
+.g>div,#wide:not(:empty),main>section{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #0000000f;padding:22px clamp(14px,2.2vw,24px)}
+#wide:not(:empty){margin-bottom:20px}.g{gap:20px}
+.paper{box-shadow:0 0 0 1px #cfd2d0;letter-spacing:0;padding-inline:12px}.paper td,.paper th{padding-inline:2px}.paper .l{padding-inline:6px}
+button{border-color:#cfd2d0}
+button.go,.go{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}button.go:hover{background:var(--deep)}
+.act button:not(.go):not(:disabled){border-color:var(--fill);color:var(--fill);font-weight:600}
+select,input:not([type=checkbox]):not([type=radio]){border-color:#cfd2d0}
+.t th{background:var(--soft);color:var(--deep)}.t th,.t td{border-bottom:1px solid var(--line)}
+.note{background:var(--soft);border:1px solid #c9dfd2}.card[aria-pressed=true]{border-color:var(--fill);background:var(--soft)}
+#msg{background:var(--night);color:#fff;border-radius:8px;width:max-content}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px;box-shadow:none}

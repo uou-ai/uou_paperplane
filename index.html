@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>종이비행기</title>
+<meta name="claude:search" content="결석·결시 신고와 취업길라잡이, 두 학생 서비스 시제품으로 들어가는 첫 화면. 짙은 초록 머리띠에 신고서로 접은 종이비행기가 날고, 내 신고가 어디까지 갔는지와 내 계획을 바로 보여 준다. 모든 자료는 가상이다. 학생 포털, 서비스 허브.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;font-size:16px;line-height:1.55;color:var(--ink);word-break:keep-all;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+.in{width:100%;max-width:1240px;margin:auto;padding-inline:max(2vw,14px)}.demo{font-size:14px}
+#bar .in{display:flex;align-items:center}#bar button{background:none;border:0;border-bottom:4px solid transparent;padding-inline:16px;white-space:nowrap}
+#bar .home{display:flex;gap:12px;align-items:center;font-size:20px;color:#fff;text-align:left;line-height:1.3;font-weight:700;margin-right:auto;padding-left:0;border:0}.home svg{width:40px;height:40px;padding:8px;background:#fff;border-radius:6px;fill:var(--fill)}.home small{display:block;font-size:13px;font-weight:400;color:#ffffffc9}
+.g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#home main{padding-block:26px 48px}
+.me{background:var(--sky);color:#fff}.me .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:26px 34px}.me h1{font-size:clamp(30px,3.6vw,40px);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px}.me p{margin:0 0 24px;font-size:17px;color:#ffffffd9}.me svg.fly{width:100%;overflow:visible}
+.short{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #ffffff4d;border-radius:8px;max-width:520px}.short button{background:none;border:0;border-left:1px solid #ffffff30;color:#fff;padding:14px 2px 12px;font-size:15px;font-weight:600;line-height:1.3}.short button:first-child{border:0}.short svg{display:block;width:32px;margin:0 auto 6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.short button:hover{background:#ffffff18}
+.pn{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #0000000f;padding:20px 24px 24px;display:flex;flex-direction:column}.pn header{all:unset;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pn h2{margin:0;font-size:22px}
+.plus{width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;color:#333}
+.sum{display:flex;gap:18px;align-items:center;margin-bottom:12px}.ring{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--fill) calc(var(--p)*1%),#e9ecef 0)}.ring b{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;color:var(--fill)}
+.sum p{margin:0}.sum strong{display:block;font-size:18px}
+.ls{list-style:none;margin:0 0 16px;padding:0}.ls li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dotted #bfc5cc}.ls span{color:var(--sub);white-space:nowrap}.ls .on span{color:var(--fill);font-weight:700}.ls .on{font-weight:700}
+.pn .go{margin-top:auto;border:1px solid;min-height:46px;padding:8px 16px}
+#app{flex:1;display:flex}iframe{flex:1;width:100%;border:0;display:block;background:#f5f6f8}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:760px){.me .in{grid-template-columns:minmax(0,1fr);gap:10px}.me svg.fly{max-height:170px}.g3{grid-template-columns:minmax(0,1fr);gap:14px}#bar button{padding-inline:8px;font-size:15px}#bar .home span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+</style>
+<link rel="stylesheet" href="uou.css"></head><body>
+<nav id="bar" aria-label="서비스"><div class="in"><button class="home" data-v="home" aria-label="종이비행기 첫 화면으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3 23 12 1 21 6 12Z"/></svg><span>종이비행기<small>울산대학교 AI 해커톤 8조 시제품</small></span></button><button data-v="absence">결석·결시 신고</button><button data-v="career">취업길라잡이</button></div></nav>
+<div id="home"><section class="me"><div class="in"><div><h1>종이는 날려 보내고,<br>학생은 진로로 날아오릅니다</h1><p>결석·결시 신고와 취업 준비를 한 곳에서 합니다.</p><div class="short"><button data-v="absence" data-go="new"><svg viewBox="0 0 32 32"><path d="M7 3h13l5 5v21H7zM20 3v5h5M12 17h8M16 13v8"/></svg>신고하기</button><button data-v="absence" data-go="list"><svg viewBox="0 0 32 32"><path d="M7 5h18v24H7zM12 3h8v5h-8zM12 15l2 2 3-4M20 15h2M12 23l2 2 3-4M20 23h2"/></svg>내 신고</button><button data-v="career" data-go="path"><svg viewBox="0 0 32 32"><circle cx="7" cy="25" r="3"/><circle cx="25" cy="7" r="3"/><path d="M10 25h9a5 5 0 0 0 0-10h-6a4 4 0 0 1 0-8h9"/></svg>선배들의 길</button><button data-v="career" data-go="plan"><svg viewBox="0 0 32 32"><path d="M4 7h24v21H4zM4 13h24M10 4v6M22 4v6M10 19h5M10 23h9"/></svg>내 계획표</button></div></div>
+<svg class="fly" viewBox="0 20 600 260" aria-hidden="true"><path d="M20 268C90 274 136 260 176 226" fill="none" stroke="#f2a900" stroke-width="5" stroke-dasharray="2 15" stroke-linecap="round"/><path d="M560 28 150 128 268 172Z" fill="#fff"/><path d="M560 28 268 172 276 262Z" fill="#8fc3a6"/><path d="M560 28 276 262 326 196Z" fill="#cfe6d8"/><path d="M560 28 318 191 410 236Z" fill="#fff"/><g stroke="#004d2b" stroke-opacity=".3" stroke-width="3"><path d="M205 129 470 60M236 142 452 74M262 155 430 88M356 194 500 80M382 210 512 88"/></g><path d="m222 124 9 8 16-17" fill="none" stroke="#006b3c" stroke-width="5"/></svg></div></section>
+<main class="in"><div class="g3">
+<section class="pn"><header><h2>결석·결시 신고</h2><button class="plus" data-v="absence" data-go="list" aria-label="내 신고 보기">+</button></header><div id="abs"></div><button class="go" data-v="absence" data-go="new">새로 신고하기</button></section>
+<section class="pn"><header><h2>취업길라잡이</h2><button class="plus" data-v="career" data-go="plan" aria-label="내 계획표 보기">+</button></header><div id="car"></div><button class="go" data-v="career" data-go="path">선배들의 길 보기</button></section>
+</div><p style="font-size:14px;color:var(--sub);margin:18px 0 0">해커톤 시제품입니다. 울산대학교 공식 사이트가 아니며, 사람과 자료는 모두 가상이고 실제로 접수되지 않습니다.</p></main></div>
+<div id="app" hidden></div>
+<script>{
+const A={absence:['absence.html','결석·결시 신고'],career:['career.html','취업길라잡이']},$=i=>document.getElementById(i),F={},E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const N={acad:'학사관리팀',prof:'담당교수',office:'학과사무실',chair:'학부(과)장',dean:'학장실'};
+function home(){
+const mine=(get('uou-absence-1')?.apps||[]).filter(a=>a&&a.who==='h'),a=mine[mine.length-1]||{type:'결석',r:'1',st:2,at:'2026-11-05'};
+const p=[...(a.type==='결석'&&a.r==='8'?['acad']:[]),'prof','office','chair','dean'],end=a.st>=p.length;
+$('abs').innerHTML=`<div class="sum"><div class="ring" style="--p:${100*Math.min(a.st,p.length)/p.length}"><b>${Math.min(a.st,p.length)}/${p.length}</b></div><p><strong>${a.dead?'반려되었습니다':a.hold?'보완이 필요합니다':end?'승인이 끝났습니다':N[p[a.st]]+' 차례입니다'}</strong>내 ${E(a.type)} 신고, ${E(a.at)} 제출</p></div><ul class="ls">${p.map((k,i)=>`<li class="${i===a.st&&!a.dead?'on':''}">${N[k]}<span>${i<a.st?'완료':a.dead?'':i===a.st?(a.hold?'보완 요청':'확인 중'):'대기'}</span></li>`).join('')}</ul>`;
+const c=get('uou-career-1'),pl=Array.isArray(c?.plan)?c.plan:[{id:'c:기계요소설계',t:'3-1'},{id:'c:자동차공학',t:'3-2'}],by=t=>String(t).replace('-','학년 ')+'학기';
+$('car').innerHTML=`<div class="sum"><div class="ring" style="--p:100"><b>${pl.length}개</b></div><p><strong>${E(c?.field||'자동차·모빌리티')}</strong>목표 분야에 맞춰 세운 계획</p></div><ul class="ls">${[...pl].sort((x,y)=>x.t<y.t?-1:1).slice(0,4).map(x=>`<li>${E(x.name||String(x.id).replace(/^\w:/,''))}<span>${E(by(x.t))}</span></li>`).join('')||'<li>아직 계획이 없습니다</li>'}</ul>`}
+function show(v,go){if(!A[v])v='home';$('home').hidden=v!=='home';$('app').hidden=v==='home';if(v==='home')home();
+else if(!F[v]){const f=F[v]=document.createElement('iframe');f.title=A[v][1];f.src=A[v][0]+(go?'#'+go:'');$('app').append(f)}else if(go)F[v].contentWindow.postMessage({go},'*');
+for(const k in F)F[k].hidden=k!==v;document.querySelectorAll('#bar [data-v]').forEach(b=>b.dataset.v===v&&v!=='home'?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+const cur=()=>location.hash.slice(1)||'home';let want;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;want=b.dataset.go;if(v===cur())show(v,want);else location.hash=v});
+addEventListener('hashchange',()=>{show(cur(),want);want=undefined});
+show(cur());
+}</script></body></html>
