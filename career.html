@@ -41,7 +41,7 @@ small,.s{font-size:14px;color:var(--sub)}
 <nav aria-label="화면"><div class="in" id="tabs"></div></nav>
 <header><div class="in"><h1>선배들은 어디로 갔을까</h1><p id="lead"></p><div class="fly"><svg id="sky" role="img" aria-label="전공에서 진로 분야로 이어지는 항로"></svg><div id="fields"></div></div></div></header>
 <main class="in">
-<section id="info"><h2>내 정보</h2><p>한 것만 체크하세요. 이 브라우저에만 저장되고 어디로도 보내지 않습니다.</p>
+<section id="info"><h2>내 정보</h2><p>한 것만 체크하세요. 이 브라우저에만 저장됩니다. 계획표에서 「AI 설명 받기」를 누를 때만 교내 AI로 보냅니다.</p>
 <div class="three"><label class="f">전공<select id="major"></select></label><label class="f">다음에 다닐 학기<select id="term"></select></label></div>
 <div class="act"><button id="req">지난 학기 전공필수 모두 체크</button><button id="reset">예시로 되돌리기</button></div>
 <div class="cols" id="checks"></div><div class="act"><button class="go" data-go="path">선배들의 길 보기</button></div></section>
@@ -58,7 +58,8 @@ const V=[['info','내 정보'],['path','선배들의 길'],['compare','나와 �
 for(let y=2;y<5;y++)for(const s of[1,2])T.push(y+'-'+s);
 const tn=t=>t.replace('-','학년 ')+'학기',KEY='uou-career-1';
 const demo=()=>({major:'기계공학',field:'자동차·모빌리티',term:'3-1',view:'path',have:['c:공업수학','c:정역학','c:열역학','c:재료역학','c:유체역학','c:동역학','c:프로그래밍 기초','a:전공 튜터링','k:컴퓨터활용능력 1급'],plan:[{id:'c:기계요소설계',t:'3-1'},{id:'c:자동차공학',t:'3-2'}]});
-let S=demo(),old=[],timer;
+let S=demo(),old=[],timer,aiOn=false,ai={};
+const ask=()=>({major:S.major,field:S.field,term:S.term,have:S.have,plan:S.plan.filter(p=>!p.name).map(p=>({id:p.id,t:p.t}))});
 const cat=()=>[...D.courses.filter(c=>c.m===S.major),...D.acts,...D.certs],find=id=>cat().find(x=>x.id===id);
 const left=()=>T.slice(T.indexOf(S.term));
 const pct=x=>Math.round(x*100);
@@ -91,11 +92,13 @@ $('cmpT').textContent=K.length?`${S.field} 선배가 많이 한 ${K.length}가�
 $('todo').innerHTML=todo.map(x=>{const p=S.plan.find(q=>q.id===x.id),t=slot(x);return`<div class="row"><div class="top"><span><b>${E(x.name)}</b> <small>${E(x.kind)}</small></span><button data-add="${E(x.id)}" ${p||!t?'disabled':''}>${p?tn(p.t)+'에 있음':t?'계획에 넣기':'남은 학기에 없음'}</button></div>${bar(x)}</div>`}).join('')||'<p class="s">남은 항목이 없습니다.</p>';
 $('done').innerHTML=done.map(x=>`<div class="row"><b>${E(x.name)}</b><br><small>이 분야 선배 ${pct(x.r)}%</small></div>`).join('')||'<p class="s">아직 겹치는 항목이 없습니다. 내 정보에서 한 것을 체크했는지 확인해 보세요.</p>';
 const planned=K.filter(x=>S.plan.some(p=>p.id===x.id)),rest=todo.filter(x=>!planned.includes(x)),nx=rest[0];
-$('say').innerHTML=`<b>목표 분야: ${E(S.field)}</b><br>선배들이 많이 한 ${K.length}가지 중 ${done.length}가지를 했고, ${planned.length}가지를 계획에 넣었습니다. ${nx?`아직 넣지 않은 것 중에서는 ${E(nx.name)}의 차이가 가장 큽니다(이 분야 ${pct(nx.r)}%, 기준 ${pct(nx.b)}%).`:'많이 한 항목은 모두 했거나 계획에 있습니다.'}<br><small>지금은 계산 결과를 정해진 문장에 넣은 설명입니다. AI가 쓴 글이 아닙니다.</small>`;
+const fixed=`선배들이 많이 한 ${K.length}가지 중 ${done.length}가지를 했고, ${planned.length}가지를 계획에 넣었습니다. ${nx?`아직 넣지 않은 것 중에서는 ${E(nx.name)}의 차이가 가장 큽니다(이 분야 ${pct(nx.r)}%, 기준 ${pct(nx.b)}%).`:'많이 한 항목은 모두 했거나 계획에 있습니다.'}`,mineAi=ai.k===JSON.stringify(ask())?ai:{};
+$('say').innerHTML=`<b>목표 분야: ${E(S.field)}</b><br>${fixed}`+(mineAi.text?`<p style="margin:12px 0 4px"><b>AI 설명</b><br>${E(mineAi.text)}</p><small>비율은 프로그램이 계산했고 문장은 AI가 썼습니다. 틀릴 수 있으니 과목과 자격은 학과에서 확인하세요.</small>`:aiOn?`<div class="act"><button class="go" id="ask" ${mineAi.busy?'disabled':''}>${mineAi.busy?'AI가 쓰고 있습니다…':mineAi.err?'다시 받기':'AI 설명 받기'}</button></div>${mineAi.err?`<p class="s">${E(mineAi.err)}</p>`:''}<small>누르면 전공·분야·학기와 체크한 항목이 교내 AI로 전달됩니다. 직접 추가한 할 일은 보내지 않습니다.</small>`:'<br><small>지금은 계산 결과를 정해진 문장에 넣은 설명입니다. AI가 쓴 글이 아닙니다.</small>');
 $('terms').innerHTML=l.map((t,i)=>{const a=S.plan.filter(p=>p.t===t),n=a.filter(p=>p.id[0]==='c').length;return`<div class="term"><h3>${tn(t)}</h3><small>${n?'계획한 과목 '+n+'개':'계획한 과목 없음'}</small>${a.map(p=>{const x=find(p.id),c=x?.id[0]==='c';return`<div class="it"><b>${E(x?x.name:p.name)}</b> <small>${E(x?x.kind:'직접 추가')}</small>${c&&x.s!==+t[2]?`<div class="warn">${x.s}학기에 열리는 과목입니다</div>`:''}<div class="mv"><button data-mv="-1" data-i="${E(p.id)}" ${i?'':'disabled'} aria-label="앞 학기로">앞으로</button><button data-mv="1" data-i="${E(p.id)}" ${i<l.length-1?'':'disabled'} aria-label="다음 학기로">뒤로</button><button data-del="${E(p.id)}">빼기</button></div></div>`}).join('')}</div>`}).join('');
 $('undo').disabled=!old.length;const ot=$('ownT').value;$('ownT').innerHTML=l.map(t=>`<option value="${t}" ${t===ot?'selected':''}>${tn(t)}</option>`).join('');
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 function tidy(){const l=left();S.plan=S.plan.filter(p=>p.name||find(p.id)).filter(p=>!S.have.includes(p.id)).map(p=>l.includes(p.t)?p:{...p,t:p.name?l[0]:slot(find(p.id))}).filter(p=>p.t);S.have=S.have.filter(find)}
+async function askAi(){const q=ask(),k=JSON.stringify(q);ai={k,busy:1};draw();let n;try{const r=await fetch('api/explain',{method:'POST',headers:{'Content-Type':'application/json'},body:k}),j=await r.json();n=r.ok&&j.text?{k,text:j.text}:{k,err:j.error||'AI 설명을 받지 못했습니다'}}catch{n={k,err:'AI 서버에 연결하지 못했습니다'}}if(ai.k!==k)return;ai=n;draw();if(k===JSON.stringify(ask()))say(n.text?'AI 설명을 받았습니다':n.err)}
 const go=v=>{S.view=v;draw();if(scrollY>$('tabs').parentElement.offsetTop)document.querySelector('main').scrollIntoView();history.replaceState(null,'','#'+v)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.go)go(d.go);
@@ -103,6 +106,7 @@ else if(d.f){S.field=d.f;if(S.view==='info')S.view='path';draw();[...$('fields')
 else if(d.add){const x=find(d.add),t=slot(x);push();S.plan.push({id:x.id,t});draw();say(`${x.name}: ${tn(t)}에 넣었습니다`)}
 else if(d.mv){push();const l=left(),p=S.plan.find(p=>p.id===d.i);p.t=l[l.indexOf(p.t)+ +d.mv];draw()}
 else if(d.del){push();S.plan=S.plan.filter(p=>p.id!==d.del);draw();say('계획에서 뺐습니다')}
+else if(b.id==='ask')askAi();
 else if(b.id==='undo'&&old.length){S.plan=JSON.parse(old.pop());tidy();draw()}
 else if(b.id==='req'){const c=cat().filter(x=>x.kind==='전공필수'&&x.y+'-'+x.s<S.term);S.have=[...new Set([...S.have,...c.map(x=>x.id)])];tidy();draw();say(`전공필수 ${c.length}과목을 체크했습니다`)}
 else if(b.id==='reset'){S={...demo(),view:'info'};old=[];draw();say('예시 학생으로 되돌렸습니다')}
@@ -112,6 +116,8 @@ $('own').addEventListener('submit',e=>{e.preventDefault();const n=$('ownN').valu
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V.some(x=>x[0]===v)&&v!==S.view){S.view=v;draw()}});
 const ok=x=>x&&D.majors.includes(x.major)&&D.fields.includes(x.field)&&T.includes(x.term)&&V.some(v=>v[0]===x.view)&&Array.isArray(x.have)&&Array.isArray(x.plan);
 const start=d=>{let x=d?.S;if(!ok(x))try{x=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(x))S=x;const v=location.hash.slice(1);if(V.some(q=>q[0]===v))S.view=v;tidy();draw()};
+// AI서버.mjs로 열었을 때만 AI 단추를 보인다. GitHub 사이트에는 서버가 없어 정해진 문장만 나온다.
+if(/^http/.test(location.protocol)&&!/github\.io$/.test(location.hostname))fetch('api/health').then(r=>r.ok?r.json():null).then(j=>{if(j?.ai){aiOn=true;draw()}}).catch(()=>{});
 const ro=new ResizeObserver(sky);ro.observe($('sky'));
 const h=window.claude?.hot;h?.snapshot?.(()=>({S}));if(h?.ready)h.ready(start);else start(h?.data);
 }</script><script>addEventListener('message',e=>{if(e.source!==parent||!/^[a-z]+$/.test(e.data?.go||''))return;if(location.hash==='#'+e.data.go)dispatchEvent(new Event('hashchange'));else location.replace('#'+e.data.go)})</script>
